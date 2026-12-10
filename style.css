@@ -1,0 +1,263 @@
+
+/* ページ全体 */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: white;
+  background-image: url("image/ダウンロード.png");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-attachment: fixed;
+  color: black;
+}
+
+/* アプリ本体 */
+.app {
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-icon {
+  width: 32px;
+  height: 32px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.todo-form {
+  margin: 20px 0;
+}
+
+.todo-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.form-row {
+  display: flex;
+  gap: 4px;
+}
+
+.form-row input {
+  width: 230px;
+  max-width: 65%;
+}
+
+.section-heading {
+  margin-top: 24px;
+}
+
+.todo-list {
+  padding-left: 22px;
+}
+
+.todo-item {
+  margin: 10px 0;
+}
+
+.todo-text {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 72%;
+  overflow-wrap: anywhere;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+}
+
+/* 虹色グラデーションボタン */
+button {
+  background: linear-gradient(
+    90deg,
+    #e53935,
+    #f57c00,
+    #d4a900,
+    #2e9d50,
+    #1976d2,
+    #5e35b1,
+    #8e24aa
+  );
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 3px;
+}
+
+.delete-button {
+  margin-left: 8px;
+}
+
+footer {
+  margin-top: 32px;
+  font-size: 12px;
+}
+
+/* =========================
+   タイトル編集ポップアップ
+========================= */
+
+.title-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(65, 75, 55, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.title-modal[hidden] {
+  display: none;
+}
+
+/* ポップアップ本体 */
+.title-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  padding: 30px 25px 22px;
+  background: #fff8df;
+  border: 5px solid #b9d99b;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(74, 112, 68, 0.25);
+  animation: popup-appear 0.25s ease-out;
+}
+
+@keyframes popup-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 装飾 */
+.modal-decoration {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.modal-decoration-bottom {
+  margin-top: 22px;
+  font-size: 20px;
+}
+
+/* 見出し */
+.title-modal-content h2 {
+  color: #658b55;
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.modal-description {
+  color: #8d8065;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* タイトル入力欄 */
+#title-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 3px solid #c9dcae;
+  border-radius: 15px;
+  background: white;
+  color: #5c674d;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+
+#title-input:focus {
+  border-color: #8dbb73;
+  box-shadow: 0 0 0 3px rgba(141, 187, 115, 0.2);
+}
+
+#title-input::placeholder {
+  color: #b9b9a5;
+}
+
+/* ポップアップ内のボタン */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.title-modal-button {
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.title-modal-button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* キャンセル */
+.cancel-button {
+  background: #d9d6c8;
+  color: #696455;
+}
+
+/* 変更する */
+.confirm-button {
+  background: #91bd79;
+  color: white;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+  .title-modal-content {
+    padding: 25px 18px 18px;
+  }
+
+  .title-modal-content h2 {
+    font-size: 19px;
+  }
+
+  .modal-buttons {
+    gap: 8px;
+  }
+}
